@@ -19,9 +19,13 @@
 
 ---
 
-![العرض التوضيحي](media/demo.gif)
+<div align="center">
 
-<div align="center"><em>جولة في ٤٧ ثانية — <a href="media/demo.mp4">تحميل الفيديو بالجودة الكاملة</a> · <a href="media/MMYR-precheck-deck.pptx">العرض التقديمي</a></em></div>
+<img src="media/demo.gif" alt="العرض التوضيحي" width="300">
+
+<em>جولة في ٤٧ ثانية — <a href="media/demo.mp4">تحميل الفيديو بالجودة الكاملة</a> · <a href="media/MMYR-precheck-deck.pptx">العرض التقديمي</a></em>
+
+</div>
 
 ---
 

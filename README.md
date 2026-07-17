@@ -19,9 +19,13 @@ Every step is written to an append-only, hash-chained audit log.
 
 ---
 
-![Demo](media/demo.gif)
+<div align="center">
 
-<div align="center"><em>47-second walkthrough — <a href="media/demo.mp4">download the full-quality video</a> · <a href="media/MMYR-precheck-deck.pptx">pitch deck (PPTX)</a></em></div>
+<img src="media/demo.gif" alt="PreCheck demo" width="300">
+
+<em>47-second walkthrough — <a href="media/demo.mp4">download the full-quality video</a> · <a href="media/MMYR-precheck-deck.pptx">pitch deck (PPTX)</a></em>
+
+</div>
 
 ---
 
