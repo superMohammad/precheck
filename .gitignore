@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+
+# Python + uv
+.venv/
+__pycache__/
+*.pyc
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Generated database (recreate with server/scripts/seed_db.py)
+server/data/
+
+# Thmanyah fonts — licensed, redistribution not permitted.
+# See the "Fonts" section of README.md.
+loan-assistant/src/assets/fonts/thmanyah/*.woff2
+design/fonts/thmanyah/*.woff2
+
+# OS noise
+.DS_Store

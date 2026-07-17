@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#3d2915}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(111,69,24,.28);border-radius:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  @keyframes dotPulse{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes sheetUp{from{transform:translateY(101%)}to{transform:translateY(0)}}
+  @keyframes toastIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+  @keyframes barGrow{from{width:0}}
+  @keyframes softPulse{0%,100%{box-shadow:0 0 0 0 rgba(178,106,0,.5)}50%{box-shadow:0 0 0 6px rgba(178,106,0,0)}}
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;background:radial-gradient(120% 90% at 50% 0%, #ead6bd 0%, #ddc4a4 60%, #cdae88 100%);font-family:'IBM Plex Sans',sans-serif">
+
+  <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+  <div style="position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;padding:11px 22px;background:linear-gradient(90deg,#4a2f16,#603808);border-bottom:1px solid rgba(255,237,216,.14);box-shadow:0 2px 14px rgba(60,40,15,.28)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#e7bc91,#bc8a5f);display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-weight:700;color:#4a2f16;font-size:15px">م</div>
+      <div style="line-height:1.05">
+        <div style="font-family:'Spectral',serif;font-weight:600;color:#ffedd8;font-size:14px;letter-spacing:.2px">Loan Assistant</div>
+        <div style="font-size:9.5px;letter-spacing:1.4px;color:#d4a276;font-weight:600;text-transform:uppercase">Clickable prototype</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <sc-for list="{{ navItems }}" as="nav" hint-placeholder-count="5">
+        <button onClick="{{ nav.onClick }}" style="{{ nav.style }}">{{ nav.label }}</button>
+      </sc-for>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;padding:5px 11px;border:1px solid rgba(231,188,145,.3);border-radius:999px;color:#e7bc91;font-size:11px;font-weight:500">
+      <span style="font-size:13px">⇄</span> Arabic / RTL-ready
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="display:flex;justify-content:center;padding:34px 18px 60px">
+
+    <!-- ============ PHONE ============ -->
+    <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+    <div style="width:404px;background:#241708;border-radius:52px;padding:11px;box-shadow:0 34px 70px -18px rgba(48,30,10,.6),0 0 0 1px rgba(0,0,0,.25),inset 0 0 0 2px rgba(231,188,145,.14)">
+      <div style="position:relative;width:382px;height:812px;background:#FBF4EA;border-radius:42px;overflow:hidden;display:flex;flex-direction:column">
+
+        <!-- status bar -->
+        <div style="flex:none;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;color:{{ statusBarColor }};z-index:20;background:{{ statusBarBg }}">
+          <span>9:41</span>
+          <span style="display:flex;gap:6px;align-items:center;font-size:12px">▪▪▪ &nbsp;⌃&nbsp; ▮</span>
+        </div>
+
+        <!-- push toast -->
+        <sc-if value="{{ pushToast }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ onOpenPush }}" style="position:absolute;top:44px;left:12px;right:12px;z-index:40;background:#fff;border:1px solid #EAD3A0;border-left:4px solid #B26A00;border-radius:16px;padding:12px 14px;box-shadow:0 14px 30px -8px rgba(74,47,22,.35);cursor:pointer;animation:toastIn .4s ease">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+              <span style="width:18px;height:18px;border-radius:5px;background:#B26A00;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700">م</span>
+              <span style="font-size:11px;font-weight:700;color:#7A4A00;letter-spacing:.3px">LOAN ASSISTANT · now</span>
+            </div>
+            <div style="font-size:13px;font-weight:600;color:#3d2915">{{ pushTitle }}</div>
+            <div style="font-size:12px;color:#8b6b47;margin-top:1px">{{ pushBody }}</div>
+          </div>
+        </sc-if>
+
+        <!-- ======= HOME ======= -->
+        <sc-if value="{{ screenHome }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;overflow-y:auto">
+          <div style="padding:8px 22px 26px;background:linear-gradient(160deg,#603808,#8b5e34);color:#ffedd8">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div style="font-size:13px;color:#e7bc91">Good afternoon,</div>
+                <div style="font-family:'Spectral',serif;font-size:24px;font-weight:600;margin-top:1px">Faisal Al-Harbi</div>
+              </div>
+              <div style="width:42px;height:42px;border-radius:50%;background:rgba(255,237,216,.16);border:1px solid rgba(255,237,216,.3);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">FA</div>
+            </div>
+            <div style="margin-top:18px;background:rgba(37,23,8,.28);border:1px solid rgba(255,237,216,.18);border-radius:18px;padding:16px 18px;backdrop-filter:blur(4px)">
+              <div style="font-size:11.5px;letter-spacing:.6px;color:#e7bc91;text-transform:uppercase">Current account · ••4471</div>
+              <div style="font-family:'Spectral',serif;font-size:30px;font-weight:600;margin-top:6px">SAR 48,250<span style="font-size:19px;opacity:.7">.75</span></div>
+              <div style="display:flex;gap:9px;margin-top:14px">
+                <div style="flex:1;text-align:center;background:rgba(255,237,216,.14);border-radius:11px;padding:9px 0;font-size:12px;font-weight:500">Transfer</div>
+                <div style="flex:1;text-align:center;background:rgba(255,237,216,.14);border-radius:11px;padding:9px 0;font-size:12px;font-weight:500">Pay</div>
+                <div style="flex:1;text-align:center;background:rgba(255,237,216,.14);border-radius:11px;padding:9px 0;font-size:12px;font-weight:500">Cards</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:22px 22px 8px">
+            <div style="font-family:'Spectral',serif;font-size:16px;font-weight:600;color:#4a2f16;margin-bottom:14px">Services</div>
+
+            <!-- featured Loan Assistant tile -->
+            <div onClick="{{ onOpenAssistant }}" style="position:relative;cursor:pointer;background:linear-gradient(135deg,#fff,#fff6ea);border:1.5px solid #e7bc91;border-radius:20px;padding:17px 18px;box-shadow:0 10px 24px -12px rgba(139,94,52,.5);display:flex;align-items:center;gap:15px;margin-bottom:16px">
+              <div style="flex:none;width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#8b5e34,#603808);display:flex;align-items:center;justify-content:center;color:#ffedd8;font-family:'Spectral',serif;font-size:23px;font-weight:600">م</div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="font-family:'Spectral',serif;font-size:16.5px;font-weight:600;color:#4a2f16;white-space:nowrap">Loan Assistant</div>
+                  <span style="font-size:9px;font-weight:700;letter-spacing:.6px;color:#7A4A00;background:#FBEFD5;border:1px solid #EAD3A0;padding:2px 6px;border-radius:6px">NEW</span>
+                </div>
+                <div style="font-size:12.5px;color:#8b6b47;margin-top:2px">Get an answer in minutes</div>
+              </div>
+              <sc-if value="{{ homeBadge }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:13px;right:14px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#B26A00;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:softPulse 1.8s infinite">1</div>
+              </sc-if>
+              <span style="color:#bc8a5f;font-size:20px">›</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+              <sc-for list="{{ homeTiles }}" as="tile" hint-placeholder-count="6">
+                <div style="background:#fff;border:1px solid #f0e2ce;border-radius:16px;padding:15px 8px 12px;text-align:center;box-shadow:0 4px 12px -8px rgba(139,94,52,.4)">
+                  <div style="font-size:21px;margin-bottom:6px;color:#a47148">{{ tile.icon }}</div>
+                  <div style="font-size:11.5px;color:#6f4518;font-weight:500;line-height:1.2">{{ tile.label }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======= LANDING ======= -->
+        <sc-if value="{{ screenLanding }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+          <div style="flex:none;display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #efe0cb;background:#fff">
+            <button onClick="{{ onBackHome }}" style="border:none;background:#f6ead8;width:34px;height:34px;border-radius:10px;font-size:17px;color:#6f4518;cursor:pointer">‹</button>
+            <div style="font-family:'Spectral',serif;font-size:17px;font-weight:600;color:#4a2f16">Loan Assistant</div>
+          </div>
+
+          <div style="padding:22px 20px;display:flex;flex-direction:column;gap:16px">
+            <div style="text-align:center;padding:8px 0 2px">
+              <div style="width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,#8b5e34,#603808);display:flex;align-items:center;justify-content:center;color:#ffedd8;font-family:'Spectral',serif;font-size:30px;font-weight:600">م</div>
+              <div style="font-family:'Spectral',serif;font-size:22px;font-weight:600;color:#4a2f16">Meet your Loan Assistant</div>
+            </div>
+
+            <div style="background:#fff;border:1px solid #f0e2ce;border-radius:18px;padding:18px 18px;box-shadow:0 8px 20px -12px rgba(139,94,52,.4)">
+              <div style="font-size:14px;line-height:1.55;color:#5b4326">
+                Ask about a loan and I'll check your account in seconds.<br>
+                I estimate how much you're likely to get and why.<br>
+                You send the request to the bank in one tap.
+              </div>
+            </div>
+
+            <!-- MANDATORY trust line (touchpoint 1) -->
+            <div style="display:flex;gap:11px;align-items:flex-start;background:#FBEFD5;border:1px solid #EAD3A0;border-radius:16px;padding:14px 15px">
+              <span style="flex:none;font-size:17px">⚖️</span>
+              <div style="font-size:13px;line-height:1.5;color:#7A4A00"><b style="font-weight:600">I give pre-assessments only.</b> Final decisions are always made by a bank officer.</div>
+            </div>
+
+            <!-- consent -->
+            <div onClick="{{ onToggleConsent }}" style="cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid {{ consentBorder }};border-radius:16px;padding:14px 15px">
+              <div style="flex:none;width:22px;height:22px;border-radius:7px;border:2px solid {{ consentBoxBorder }};background:{{ consentBoxBg }};display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700">{{ consentMark }}</div>
+              <div style="font-size:12.5px;line-height:1.45;color:#5b4326">Use my account data (salary, balances, credit record) for this assessment. <span style="color:#a47148">This choice is logged to the bank's audit trail.</span></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:2px">
+              <button onClick="{{ onStartRequest }}" style="{{ startBtnStyle }}">Start a new request</button>
+              <button onClick="{{ onOpenRequests }}" style="border:1.5px solid #d4a276;background:#fff;color:#6f4518;font-weight:600;font-size:15px;padding:14px 0;border-radius:14px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">My requests</button>
+            </div>
+
+            <div style="text-align:center;font-size:11.5px;color:#a47148;margin-top:2px">Also available in العربية — full right-to-left layout.</div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======= CHAT ======= -->
+        <sc-if value="{{ screenChat }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <!-- header -->
+          <div style="flex:none;background:#fff;border-bottom:1px solid #efe0cb;box-shadow:0 2px 10px -6px rgba(139,94,52,.3);z-index:10">
+            <div style="display:flex;align-items:center;gap:11px;padding:9px 16px">
+              <button onClick="{{ onBackLanding }}" style="border:none;background:#f6ead8;width:32px;height:32px;border-radius:9px;font-size:16px;color:#6f4518;cursor:pointer">‹</button>
+              <div style="flex:1">
+                <div style="font-family:'Spectral',serif;font-size:16px;font-weight:600;color:#4a2f16;line-height:1.1">Loan Assistant</div>
+                <div style="font-size:11px;color:#3f9268;font-weight:500;display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#3f9268;display:inline-block"></span>Online</div>
+              </div>
+              <button onClick="{{ onOpenRequests }}" style="border:1px solid #e7bc91;background:#fff;color:#6f4518;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:9px;cursor:pointer">Requests</button>
+            </div>
+            <!-- persistent thin banner (touchpoint 2) -->
+            <div style="background:#4a2f16;color:#e7bc91;font-size:11px;font-weight:500;letter-spacing:.2px;text-align:center;padding:5px 10px">Pre-assessment · final decision by an officer</div>
+            <!-- status pill -->
+            <sc-if value="{{ statusPill }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;justify-content:center;padding:7px 10px;background:{{ pillWrapBg }}">
+                <div style="display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;background:{{ pillBg }};color:{{ pillFg }};border:1px solid {{ pillBorder }};font-size:11.5px;font-weight:700;letter-spacing:.4px">
+                  <span style="width:8px;height:8px;border-radius:50%;background:{{ pillFg }}"></span>{{ pillText }}
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- messages -->
+          <div style="flex:1;overflow-y:auto;padding:18px 15px 8px;background:linear-gradient(180deg,#FBF4EA,#f6ecdc)">
+            <sc-for list="{{ viewMessages }}" as="m" hint-placeholder-count="0">
+              <div style="animation:fadeUp .35s ease">
+
+                <sc-if value="{{ m.isSystem }}" hint-placeholder-val="{{ false }}">
+                  <div style="text-align:center;margin:10px 0">
+                    <span style="display:inline-block;background:#efe2ce;color:#8b6b47;font-size:11.5px;font-weight:500;padding:6px 14px;border-radius:999px">{{ m.text }}</span>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ m.isAgent }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:9px;margin-bottom:12px;align-items:flex-end">
+                    <div style="flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#8b5e34,#603808);color:#ffedd8;display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-size:13px;font-weight:600">م</div>
+                    <div style="max-width:80%;background:#fff;border:1px solid #f0e2ce;border-radius:4px 16px 16px 16px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#4a3420;box-shadow:0 3px 9px -6px rgba(139,94,52,.4)">{{ m.text }}</div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ m.isCustomer }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+                    <div style="max-width:80%;background:linear-gradient(135deg,#8b5e34,#6f4518);color:#fff6ea;border-radius:16px 16px 4px 16px;padding:10px 13px;font-size:13.5px;line-height:1.5;box-shadow:0 3px 9px -5px rgba(111,69,24,.6)">{{ m.text }}</div>
+                  </div>
+                </sc-if>
+
+                <!-- ===== PRE-ASSESSMENT CARD ===== -->
+                <sc-if value="{{ m.isCard }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin:2px 0 14px 37px;background:#fff;border:1px solid #eadbc4;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(74,47,22,.4)">
+                    <!-- status strip -->
+                    <div style="display:flex;align-items:center;gap:9px;padding:11px 16px;background:{{ m.stripBg }};color:{{ m.stripFg }}">
+                      <span style="font-size:15px">{{ m.stripIcon }}</span>
+                      <span style="font-size:13px;font-weight:700;letter-spacing:.5px">{{ m.statusLabel }}</span>
+                      <sc-if value="{{ m.confLow }}" hint-placeholder-val="{{ false }}">
+                        <span style="margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.55);padding:3px 8px;border-radius:6px">LOW CONFIDENCE</span>
+                      </sc-if>
+                    </div>
+
+                    <div style="padding:15px 16px 4px">
+                      <!-- big number -->
+                      <sc-if value="{{ m.showRange }}" hint-placeholder-val="{{ false }}">
+                        <div style="font-size:11px;letter-spacing:.6px;color:#a47148;text-transform:uppercase;font-weight:600">Estimated amount</div>
+                        <div style="font-family:'Spectral',serif;font-size:27px;font-weight:600;color:#4a2f16;line-height:1.15;margin:2px 0 3px">{{ m.rangeLabel }}</div>
+                        <div style="font-size:13px;color:#6f5233">{{ m.installLabel }}</div>
+                      </sc-if>
+
+                      <sc-if value="{{ m.confLow }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin-top:9px;font-size:12px;color:#7A4A00;background:#FBEFD5;border-radius:10px;padding:8px 11px;line-height:1.4">Borderline case — an officer will look at this closely.</div>
+                      </sc-if>
+
+                      <!-- WHY -->
+                      <div style="margin-top:14px;font-size:11px;letter-spacing:.6px;color:#a47148;text-transform:uppercase;font-weight:600">Why</div>
+                      <div style="margin-top:7px;display:flex;flex-direction:column;gap:1px">
+                        <sc-for list="{{ m.reasons }}" as="r" hint-placeholder-count="3">
+                          <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f4ecdf">
+                            <span style="flex:none;width:20px;height:20px;border-radius:6px;background:{{ r.chipBg }};color:{{ r.chipFg }};font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ r.symbol }}</span>
+                            <span style="flex:1;font-size:12.5px;color:#4a3420;font-weight:500">{{ r.name }}</span>
+                            <span style="font-size:12px;color:{{ r.detailColor }};font-weight:600;text-align:right">{{ r.detail }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+
+                      <!-- improvement (ineligible) -->
+                      <sc-if value="{{ m.improvement }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin-top:12px;display:flex;gap:9px;align-items:flex-start;background:#F8E6E2;border:1px solid #E7C3BB;border-radius:12px;padding:11px 12px">
+                          <span style="font-size:15px">💡</span>
+                          <div style="font-size:12.5px;line-height:1.45;color:#8A2A20">{{ m.improvement }}</div>
+                        </div>
+                      </sc-if>
+
+                      <!-- missing item (needs info) -->
+                      <sc-if value="{{ m.missing }}" hint-placeholder-val="{{ false }}">
+                        <div style="margin-top:12px;display:flex;gap:9px;align-items:flex-start;background:#FBEFD5;border:1px solid #EAD3A0;border-radius:12px;padding:11px 12px">
+                          <span style="font-size:15px">📄</span>
+                          <div style="font-size:12.5px;line-height:1.45;color:#7A4A00">To finish the estimate I need: <b style="font-weight:700">{{ m.missing }}</b></div>
+                        </div>
+                      </sc-if>
+                    </div>
+
+                    <!-- disclaimer footer (touchpoint 3, non-removable) -->
+                    <div style="margin:12px 16px 0;padding:9px 0;border-top:1px dashed #e2d1b8;font-size:10.5px;line-height:1.4;color:#a47148">Indicative pre-assessment — not an offer or approval. A bank officer makes the final decision.</div>
+
+                    <!-- CTAs -->
+                    <div style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:9px">
+                      <button onClick="{{ m.onPrimary }}" style="{{ m.primaryStyle }}">{{ m.primaryLabel }}</button>
+                      <div style="display:flex;justify-content:space-between;align-items:center">
+                        <button onClick="{{ m.onWhatIf }}" style="border:none;background:none;color:#8b5e34;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;font-family:'IBM Plex Sans',sans-serif">↻ Try a different amount</button>
+                        <sc-if value="{{ m.showSnapshot }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#c0a37f">{{ m.snapshotHash }}</span>
+                        </sc-if>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- ===== DECISION BUBBLE (amber = human) ===== -->
+                <sc-if value="{{ m.isDecision }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin:2px 0 14px 37px;background:#FFFDF8;border:1.5px solid #EAD3A0;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px -14px rgba(122,74,0,.4)">
+                    <div style="display:flex;align-items:center;gap:9px;padding:10px 15px;background:#FBEFD5;border-bottom:1px solid #EAD3A0">
+                      <span style="width:22px;height:22px;border-radius:6px;background:#B26A00;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700">👤</span>
+                      <span style="font-size:12px;font-weight:700;color:#7A4A00;letter-spacing:.3px">DECISION BY {{ m.officer }}</span>
+                    </div>
+                    <div style="padding:14px 16px">
+                      <span style="display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;padding:5px 12px;border-radius:8px;background:{{ m.decChipBg }};color:{{ m.decChipFg }};margin-bottom:10px">{{ m.decLabel }}</span>
+                      <div style="font-size:14px;line-height:1.5;color:#4a3420">{{ m.decBody }}</div>
+                      <div style="margin-top:10px;background:#f7efe2;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:#6f5233"><b style="font-weight:600;color:#4a2f16">Officer's note:</b> {{ m.reason }}</div>
+                    </div>
+                    <sc-if value="{{ m.showContract }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding:0 16px 16px">
+                        <button onClick="{{ m.onContract }}" style="width:100%;border:none;background:linear-gradient(135deg,#8b5e34,#603808);color:#ffedd8;font-weight:600;font-size:14px;padding:13px 0;border-radius:13px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">Continue to contract</button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+
+              </div>
+            </sc-for>
+
+            <!-- typing / honest thinking -->
+            <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:9px;margin-bottom:12px;align-items:center">
+                <div style="flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#8b5e34,#603808);color:#ffedd8;display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-size:13px;font-weight:600">م</div>
+                <div style="background:#fff;border:1px solid #f0e2ce;border-radius:4px 16px 16px 16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 9px -6px rgba(139,94,52,.4)">
+                  <span style="display:flex;gap:4px">
+                    <span style="width:6px;height:6px;border-radius:50%;background:#bc8a5f;animation:dotPulse 1.2s infinite"></span>
+                    <span style="width:6px;height:6px;border-radius:50%;background:#bc8a5f;animation:dotPulse 1.2s infinite .2s"></span>
+                    <span style="width:6px;height:6px;border-radius:50%;background:#bc8a5f;animation:dotPulse 1.2s infinite .4s"></span>
+                  </span>
+                  <span style="font-size:12.5px;color:#8b6b47;font-style:italic">{{ typingText }}</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- chips + input -->
+          <div style="flex:none;background:#fff;border-top:1px solid #efe0cb">
+            <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:11px 14px 3px">
+                <div style="font-size:11px;color:#a47148;font-weight:600;margin-bottom:8px;letter-spacing:.2px">{{ chipsHint }}</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="3">
+                    <button onClick="{{ chip.onClick }}" style="border:1.5px solid #d4a276;background:#fff8ef;color:#6f4518;font-size:13px;font-weight:600;padding:9px 15px;border-radius:999px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">{{ chip.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <div style="display:flex;align-items:center;gap:9px;padding:11px 14px 14px">
+              <button onClick="{{ onOpenUpload }}" style="flex:none;width:38px;height:38px;border-radius:12px;border:1px solid #e7bc91;background:#fff8ef;font-size:17px;color:#8b5e34;cursor:pointer">＋</button>
+              <input value="{{ draft }}" onInput="{{ onDraftInput }}" onKeyDown="{{ onDraftKey }}" placeholder="Type a message…" style="flex:1;border:1px solid #e7bc91;background:#fff8ef;border-radius:12px;padding:10px 14px;font-size:13.5px;color:#4a3420;outline:none;font-family:'IBM Plex Sans',sans-serif" />
+              <button onClick="{{ onSendDraft }}" style="flex:none;width:38px;height:38px;border-radius:12px;border:none;background:linear-gradient(135deg,#8b5e34,#603808);color:#ffedd8;font-size:16px;cursor:pointer">➤</button>
+            </div>
+          </div>
+
+          <!-- upload bottom sheet -->
+          <sc-if value="{{ uploadSheet }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;inset:0;z-index:50;background:rgba(37,23,8,.45);display:flex;align-items:flex-end">
+              <div onClick="{{ onCloseUpload }}" style="position:absolute;inset:0"></div>
+              <div style="position:relative;width:100%;background:#fff;border-radius:26px 26px 0 0;padding:18px 20px 26px;box-shadow:0 -12px 40px rgba(37,23,8,.3);animation:sheetUp .34s ease">
+                <div style="width:40px;height:4px;border-radius:4px;background:#e7bc91;margin:0 auto 16px"></div>
+                <div style="font-family:'Spectral',serif;font-size:18px;font-weight:600;color:#4a2f16">Upload document</div>
+                <div style="font-size:12.5px;color:#8b6b47;margin-top:3px;margin-bottom:16px">Document type: <b style="color:#6f4518">Salary certificate (last 3 months)</b></div>
+
+                <sc-if value="{{ uploadIdle }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;gap:11px;margin-bottom:12px">
+                    <button onClick="{{ onDoUpload }}" style="flex:1;border:1.5px solid #d4a276;background:#fff8ef;border-radius:16px;padding:18px 0;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;color:#6f4518">
+                      <div style="font-size:26px">📷</div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Camera</div>
+                    </button>
+                    <button onClick="{{ onDoUpload }}" style="flex:1;border:1.5px solid #d4a276;background:#fff8ef;border-radius:16px;padding:18px 0;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;color:#6f4518">
+                      <div style="font-size:26px">🗂️</div><div style="font-size:12.5px;font-weight:600;margin-top:6px">Choose file</div>
+                    </button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ uploadBusy }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#f7efe2;border-radius:14px;padding:15px;margin-bottom:12px">
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#6f5233;margin-bottom:8px"><span>salary_certificate.pdf</span><span>{{ uploadPct }}%</span></div>
+                    <div style="height:7px;border-radius:7px;background:#e7d6bd;overflow:hidden"><div style="height:100%;border-radius:7px;background:linear-gradient(90deg,#8b5e34,#bc8a5f);width:{{ uploadWidth }}"></div></div>
+                    <div style="font-size:11.5px;color:#a47148;margin-top:9px;font-style:italic">{{ uploadStatusText }}</div>
+                  </div>
+                </sc-if>
+
+                <button onClick="{{ onCloseUpload }}" style="width:100%;border:none;background:#f6ead8;color:#6f4518;font-weight:600;font-size:13.5px;padding:12px 0;border-radius:12px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">Cancel</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- ======= MY REQUESTS ======= -->
+        <sc-if value="{{ screenRequests }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div style="flex:none;display:flex;align-items:center;gap:11px;padding:12px 16px;background:#fff;border-bottom:1px solid #efe0cb">
+            <button onClick="{{ onBackLanding }}" style="border:none;background:#f6ead8;width:32px;height:32px;border-radius:9px;font-size:16px;color:#6f4518;cursor:pointer">‹</button>
+            <div style="font-family:'Spectral',serif;font-size:17px;font-weight:600;color:#4a2f16">My requests</div>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:16px">
+            <sc-if value="{{ noRequests }}" hint-placeholder-val="{{ true }}">
+              <div style="text-align:center;padding:60px 24px">
+                <div style="font-size:44px;margin-bottom:10px;opacity:.5">🗂️</div>
+                <div style="font-family:'Spectral',serif;font-size:18px;font-weight:600;color:#6f4518">No requests yet</div>
+                <div style="font-size:13.5px;color:#8b6b47;margin-top:6px;line-height:1.5">Start one in the chat and I'll pre-assess it in seconds.</div>
+                <button onClick="{{ onStartRequest }}" style="margin-top:18px;border:none;background:linear-gradient(135deg,#8b5e34,#603808);color:#ffedd8;font-weight:600;font-size:14px;padding:12px 22px;border-radius:13px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">Start a new request</button>
+              </div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ viewRequests }}" as="rq" hint-placeholder-count="0">
+                <div onClick="{{ rq.onOpen }}" style="cursor:pointer;background:#fff;border:1px solid #f0e2ce;border-radius:16px;padding:15px 16px;box-shadow:0 6px 16px -12px rgba(139,94,52,.5)">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                    <div>
+                      <div style="font-family:'Spectral',serif;font-size:15.5px;font-weight:600;color:#4a2f16">{{ rq.productLabel }}</div>
+                      <div style="font-size:12.5px;color:#8b6b47;margin-top:2px">{{ rq.amountLabel }} · {{ rq.id }}</div>
+                    </div>
+                    <span style="font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:5px 10px;border-radius:999px;background:{{ rq.chipBg }};color:{{ rq.chipFg }};white-space:nowrap">{{ rq.chipText }}</span>
+                  </div>
+                  <div style="font-size:11.5px;color:#a47148;margin-top:10px">{{ rq.date }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- ======= REQUEST DETAIL ======= -->
+        <sc-if value="{{ screenRequestDetail }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+          <div style="flex:none;display:flex;align-items:center;gap:11px;padding:12px 16px;background:#fff;border-bottom:1px solid #efe0cb">
+            <button onClick="{{ onBackRequests }}" style="border:none;background:#f6ead8;width:32px;height:32px;border-radius:9px;font-size:16px;color:#6f4518;cursor:pointer">‹</button>
+            <div>
+              <div style="font-family:'Spectral',serif;font-size:16px;font-weight:600;color:#4a2f16;line-height:1.1">{{ detail.productLabel }}</div>
+              <div style="font-size:11.5px;color:#8b6b47">{{ detail.id }} · {{ detail.amountLabel }}</div>
+            </div>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:18px 16px">
+            <!-- timeline -->
+            <div style="font-size:11px;letter-spacing:.6px;color:#a47148;text-transform:uppercase;font-weight:600;margin-bottom:14px">Progress</div>
+            <div style="display:flex;flex-direction:column;gap:0;margin-bottom:22px">
+              <sc-for list="{{ detail.timeline }}" as="st" hint-placeholder-count="4">
+                <div style="display:flex;gap:13px">
+                  <div style="display:flex;flex-direction:column;align-items:center">
+                    <div style="width:26px;height:26px;border-radius:50%;background:{{ st.dotBg }};color:{{ st.dotFg }};border:2px solid {{ st.dotBorder }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{ st.mark }}</div>
+                    <div style="width:2px;flex:1;min-height:22px;background:{{ st.lineBg }}"></div>
+                  </div>
+                  <div style="padding-bottom:16px">
+                    <div style="font-size:14px;font-weight:600;color:{{ st.titleColor }}">{{ st.title }}</div>
+                    <div style="font-size:12px;color:#a47148;margin-top:1px">{{ st.sub }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+
+            <!-- frozen snapshot -->
+            <div style="background:#fff;border:1px solid #eadbc4;border-radius:16px;overflow:hidden">
+              <div style="padding:12px 15px;background:#f7efe2;border-bottom:1px solid #eadbc4;display:flex;align-items:center;gap:8px">
+                <span style="font-size:14px">🔒</span>
+                <span style="font-size:12.5px;font-weight:700;color:#6f4518">Snapshot sent to the officer</span>
+              </div>
+              <div style="padding:14px 15px">
+                <div style="font-size:12px;color:#8b6b47;line-height:1.6">This frozen summary is exactly what the reviewing officer sees — nothing added, nothing hidden.</div>
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:9px">
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8b6b47">Pre-assessment</span><span style="font-weight:600;color:{{ detail.snapStatusColor }}">{{ detail.snapStatus }}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8b6b47">Estimated range</span><span style="font-weight:600;color:#4a2f16">{{ detail.snapRange }}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8b6b47">Requested</span><span style="font-weight:600;color:#4a2f16">{{ detail.snapAmount }}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:#8b6b47">Snapshot hash</span><span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#a47148">{{ detail.snapshotHash }}</span></div>
+                </div>
+                <div style="margin-top:12px;padding-top:11px;border-top:1px dashed #e2d1b8;font-size:10.5px;color:#a47148;line-height:1.4">Pre-assessment only — the final decision is made by a bank officer.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ OFFICER QUEUE ============ -->
+    <sc-if value="{{ screenQueue }}" hint-placeholder-val="{{ false }}">
+    <div style="width:100%;max-width:1180px;background:#FBF6EE;border:1px solid #e7d6bd;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(48,30,10,.5)">
+      <div style="display:flex;align-items:center;gap:14px;padding:16px 24px;background:linear-gradient(90deg,#4a2f16,#603808);color:#ffedd8">
+        <div style="width:34px;height:34px;border-radius:9px;background:rgba(255,237,216,.16);display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-weight:700;font-size:17px">م</div>
+        <div>
+          <div style="font-family:'Spectral',serif;font-size:18px;font-weight:600">Officer Console — Review Queue</div>
+          <div style="font-size:12px;color:#d4a276">Pre-assessments are advisory. Every decision on this screen is made by you.</div>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:11px">
+          <div style="text-align:right;line-height:1.1"><div style="font-size:13px;font-weight:600">Officer L. Nassar</div><div style="font-size:11px;color:#d4a276">Retail Credit · Desk 4</div></div>
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,237,216,.18);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">LN</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;padding:14px 24px 6px">
+        <sc-for list="{{ queueFilters }}" as="f" hint-placeholder-count="3">
+          <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+        </sc-for>
+        <div style="margin-left:auto;align-self:center;font-size:12px;color:#a47148">Amounts in SAR · <b style="color:#6f4518">LOW-confidence cases sorted to top</b></div>
+      </div>
+
+      <div style="padding:8px 24px 22px">
+        <div style="display:grid;grid-template-columns:110px 1fr 160px 120px 150px 110px 110px;gap:0;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#a47148;font-weight:600;padding:10px 14px;border-bottom:1px solid #ead9bf">
+          <div>Case #</div><div>Customer</div><div>Product</div><div>Amount</div><div>AI status</div><div>Confidence</div><div>Waiting</div>
+        </div>
+        <sc-for list="{{ viewQueue }}" as="c" hint-placeholder-count="4">
+          <div onClick="{{ c.onOpen }}" style="cursor:pointer;display:grid;grid-template-columns:110px 1fr 160px 120px 150px 110px 110px;gap:0;align-items:center;padding:14px;border-bottom:1px solid #f1e6d3;background:{{ c.rowBg }};border-left:3px solid {{ c.rowAccent }}">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#6f4518;font-weight:500">{{ c.id }}</div>
+            <div style="font-size:13px;color:#4a3420;font-weight:500">{{ c.ref }}</div>
+            <div style="font-size:13px;color:#5b4326">{{ c.product }}</div>
+            <div style="font-size:13px;color:#4a2f16;font-weight:600">{{ c.amountLabel }}</div>
+            <div><span style="font-size:11px;font-weight:700;letter-spacing:.3px;padding:4px 10px;border-radius:999px;background:{{ c.aiBg }};color:{{ c.aiFg }}">{{ c.aiLabel }}</span></div>
+            <div><span style="font-size:11px;font-weight:700;letter-spacing:.3px;padding:4px 10px;border-radius:999px;background:{{ c.confBg }};color:{{ c.confFg }}">{{ c.confLabel }}</span></div>
+            <div style="font-size:12.5px;color:{{ c.waitColor }};font-weight:500">{{ c.wait }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ queueEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:40px;color:#a47148;font-size:13.5px">No cases in this filter — the queue is clear here.</div>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ OFFICER CASE DETAIL ============ -->
+    <sc-if value="{{ screenCase }}" hint-placeholder-val="{{ false }}">
+    <div style="width:100%;max-width:1240px;display:flex;flex-direction:column;gap:14px">
+      <!-- top bar -->
+      <div style="display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#4a2f16,#603808);color:#ffedd8;border-radius:16px;padding:13px 20px">
+        <button onClick="{{ onBackQueue }}" style="border:1px solid rgba(255,237,216,.3);background:rgba(255,237,216,.12);color:#ffedd8;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer">‹ Queue</button>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:500">{{ caseView.id }}</div>
+        <div style="font-size:13px;color:#d4a276">{{ caseView.ref }} · {{ caseView.product }} · {{ caseView.amountLabel }}</div>
+        <button onClick="{{ onToggleCopilot }}" style="margin-left:auto;border:1px solid rgba(231,188,145,.4);background:rgba(255,237,216,.12);color:#e7bc91;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer">{{ copilotToggleLabel }}</button>
+      </div>
+
+      <!-- agent brief -->
+      <div style="background:#FBF6EE;border:1px solid #e7d6bd;border-left:4px solid #8b5e34;border-radius:14px;padding:14px 18px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+          <span style="width:22px;height:22px;border-radius:6px;background:#8b5e34;color:#ffedd8;font-family:'Spectral',serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">م</span>
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.4px;color:#8b5e34">ASSISTANT BRIEF</span>
+        </div>
+        <div style="font-size:13.5px;line-height:1.55;color:#4a3420">{{ caseView.brief }}</div>
+      </div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <!-- LEFT verdict panel -->
+        <div style="flex:0 0 380px;background:#fff;border:1px solid #e7d6bd;border-radius:16px;overflow:hidden">
+          <div style="display:flex;align-items:center;gap:9px;padding:12px 16px;background:{{ caseView.stripBg }};color:{{ caseView.stripFg }}">
+            <span style="font-size:15px">{{ caseView.stripIcon }}</span>
+            <span style="font-size:13px;font-weight:700;letter-spacing:.5px">{{ caseView.statusLabel }}</span>
+            <sc-if value="{{ caseView.confLow }}" hint-placeholder-val="{{ false }}">
+              <span style="margin-left:auto;font-size:10px;font-weight:700;background:rgba(255,255,255,.55);padding:3px 8px;border-radius:6px">LOW CONFIDENCE</span>
+            </sc-if>
+          </div>
+          <div style="padding:15px 16px">
+            <sc-if value="{{ caseView.showRange }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:11px;letter-spacing:.6px;color:#a47148;text-transform:uppercase;font-weight:600">Estimated range</div>
+              <div style="font-family:'Spectral',serif;font-size:24px;font-weight:600;color:#4a2f16;margin:2px 0 2px">{{ caseView.rangeLabel }}</div>
+              <div style="font-size:12.5px;color:#6f5233">{{ caseView.installLabel }}</div>
+            </sc-if>
+            <div style="margin-top:14px;font-size:11px;letter-spacing:.6px;color:#a47148;text-transform:uppercase;font-weight:600">Rules evaluated</div>
+            <div style="margin-top:7px">
+              <sc-for list="{{ caseView.reasons }}" as="r" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f4ecdf">
+                  <span style="flex:none;width:20px;height:20px;border-radius:6px;background:{{ r.chipBg }};color:{{ r.chipFg }};font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ r.symbol }}</span>
+                  <span style="flex:1;font-size:12.5px;color:#4a3420;font-weight:500">{{ r.name }}</span>
+                  <span style="font-size:12px;color:{{ r.detailColor }};font-weight:600">{{ r.detail }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:13px;padding:10px 12px;background:#f7efe2;border-radius:11px;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:11px;color:#8b6b47;letter-spacing:.3px">SNAPSHOT HASH</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#6f4518">{{ caseView.snapshotHash }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT transcript + docs -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div style="background:#fff;border:1px solid #e7d6bd;border-radius:16px;overflow:hidden">
+            <div style="padding:11px 16px;background:#f7efe2;border-bottom:1px solid #eadbc4;font-size:12.5px;font-weight:700;color:#6f4518">Chat transcript <span style="font-weight:500;color:#a47148">· read-only</span></div>
+            <div style="padding:14px 16px;max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ caseView.transcript }}" as="t" hint-placeholder-count="3">
+                <div style="display:flex;justify-content:{{ t.justify }}">
+                  <div style="max-width:78%;font-size:12.5px;line-height:1.45;padding:8px 12px;border-radius:12px;background:{{ t.bubbleBg }};color:{{ t.bubbleFg }};border:{{ t.bubbleBorder }}">{{ t.text }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e7d6bd;border-radius:16px;padding:13px 16px">
+            <div style="font-size:12.5px;font-weight:700;color:#6f4518;margin-bottom:10px">Uploaded documents</div>
+            <sc-if value="{{ caseView.hasDocs }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:11px;align-items:center;border:1px solid #eadbc4;border-radius:12px;padding:11px 13px">
+                <span style="font-size:22px">📄</span>
+                <div style="flex:1"><div style="font-size:13px;font-weight:600;color:#4a2f16">Salary certificate.pdf</div><div style="font-size:11.5px;color:#a47148">Verified · 3 pages · uploaded in chat</div></div>
+                <span style="font-size:11px;font-weight:700;color:#145c3f;background:#E7F3EC;padding:4px 10px;border-radius:999px">VERIFIED</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ caseView.noDocs }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:12.5px;color:#a47148;padding:6px 2px">No documents attached to this case.</div>
+            </sc-if>
+          </div>
+        </div>
+
+        <!-- COPILOT side panel -->
+        <sc-if value="{{ showCopilot }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:0 0 320px;background:#4a2f16;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;max-height:640px">
+          <div style="padding:12px 15px;border-bottom:1px solid rgba(231,188,145,.2);display:flex;align-items:center;gap:9px">
+            <span style="width:22px;height:22px;border-radius:6px;background:#8b5e34;color:#ffedd8;font-family:'Spectral',serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">م</span>
+            <div><div style="font-size:13px;font-weight:600;color:#ffedd8">Assistant copilot</div><div style="font-size:10.5px;color:#d4a276">Scoped to {{ caseView.id }}</div></div>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:14px 15px;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ copilotView }}" as="cp" hint-placeholder-count="2">
+              <div style="display:flex;justify-content:{{ cp.justify }}">
+                <div style="max-width:85%;font-size:12px;line-height:1.5;padding:9px 12px;border-radius:12px;background:{{ cp.bg }};color:{{ cp.fg }}">{{ cp.text }}</div>
+              </div>
+            </sc-for>
+
+            <sc-if value="{{ draftReady }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:6px;background:rgba(255,237,216,.1);border:1px solid rgba(231,188,145,.3);border-radius:12px;padding:12px">
+                <div style="font-size:10.5px;letter-spacing:.4px;color:#e7bc91;font-weight:700;margin-bottom:8px">DRAFTED NOTIFICATION TO CUSTOMER</div>
+                <textarea value="{{ draftNotification }}" onInput="{{ onDraftEdit }}" style="width:100%;min-height:120px;resize:vertical;background:#fff;border:1px solid #e7bc91;border-radius:10px;padding:10px;font-size:12.5px;line-height:1.5;color:#4a3420;font-family:'IBM Plex Sans',sans-serif;outline:none"></textarea>
+                <button onClick="{{ onConfirmSend }}" style="width:100%;margin-top:9px;border:none;background:linear-gradient(135deg,#bc8a5f,#8b5e34);color:#fff6ea;font-weight:600;font-size:13px;padding:11px 0;border-radius:10px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">✓ Confirm &amp; send to customer</button>
+              </div>
+            </sc-if>
+          </div>
+          <div style="padding:11px 13px;border-top:1px solid rgba(231,188,145,.2);display:flex;gap:8px">
+            <input value="{{ copilotDraft }}" onInput="{{ onCopilotInput }}" onKeyDown="{{ onCopilotKey }}" placeholder="Ask about this case…" style="flex:1;border:1px solid rgba(231,188,145,.35);background:rgba(255,237,216,.08);border-radius:10px;padding:8px 11px;font-size:12px;color:#ffedd8;outline:none;font-family:'IBM Plex Sans',sans-serif" />
+            <button onClick="{{ onCopilotSend }}" style="flex:none;width:34px;border:none;border-radius:10px;background:#8b5e34;color:#ffedd8;font-size:14px;cursor:pointer">➤</button>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+
+      <!-- BOTTOM decision bar -->
+      <div style="background:#fff;border:1px solid #e7d6bd;border-radius:16px;padding:15px 18px;box-shadow:0 -6px 20px -12px rgba(74,47,22,.3)">
+        <sc-if value="{{ notDecided }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:14px;align-items:flex-end">
+            <div style="flex:1">
+              <label style="display:block;font-size:11.5px;font-weight:600;color:#6f4518;margin-bottom:6px">Decision reason <span style="color:#B23A2E">— required before any action</span></label>
+              <input value="{{ officerReason }}" onInput="{{ onReasonInput }}" placeholder="Type your reason (e.g. income verified, DTI within limit)…" style="width:100%;border:1px solid {{ reasonBorder }};background:#fff8ef;border-radius:11px;padding:11px 13px;font-size:13px;color:#4a3420;outline:none;font-family:'IBM Plex Sans',sans-serif" />
+            </div>
+            <button onClick="{{ onApprove }}" style="{{ approveStyle }}">Approve</button>
+            <button onClick="{{ onDecline }}" style="{{ declineStyle }}">Decline</button>
+            <button onClick="{{ onRequestDocs }}" style="{{ docsStyle }}">Request documents</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isDecided }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="font-size:12px;font-weight:700;letter-spacing:.5px;padding:6px 13px;border-radius:8px;background:{{ decidedBg }};color:{{ decidedFg }}">{{ decidedLabel }}</span>
+            <div style="font-size:13px;color:#6f5233">{{ decidedNote }}</div>
+            <div style="margin-left:auto;font-size:12.5px;color:#a47148">{{ sentNote }}</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;showNav&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;home&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;landing&quot;,&quot;chat&quot;,&quot;requests&quot;,&quot;officerQueue&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const start = (props && props.startScreen) || 'home';
+    this.timers = [];
+    this.state = {
+      screen: start,
+      firstVisit: true,
+      consent: false,
+      stage: 'idle',
+      product: null, amount: null, tenor: null,
+      messages: [],
+      typing: false, typingText: '',
+      draft: '',
+      uploadSheet: false, uploadPhase: 'idle', uploadPct: 0,
+      requests: [],
+      selectedRequestId: null,
+      statusPill: null,
+      homeBadge: false,
+      pushToast: null,
+      reqCounter: 4820,
+      officerCases: this.seedCases(),
+      queueFilter: 'all',
+      selectedCaseId: null,
+      officerReason: '',
+      caseDecision: null,
+      showCopilot: true,
+      copilots: {},
+      copilotDraft: '',
+      draftNotification: '',
+      draftReady: false,
+    };
+  }
+  componentWillUnmount(){ this.timers.forEach(t=>clearTimeout(t)); }
+  later(fn,ms){ const t=setTimeout(fn,ms); this.timers.push(t); return t; }
+
+  // ---------- helpers ----------
+  fmt(n){ return 'SAR ' + Number(n).toLocaleString('en-US'); }
+  productLabel(p){ return p==='personal'?'Personal loan':p==='car'?'Car loan':p==='card'?'Card limit increase':'—'; }
+  hash(){ const h='0123456789ABCDEF'; let s=''; for(let i=0;i<3;i++) s+=h[Math.floor(Math.random()*16)]; let e=''; for(let i=0;i<3;i++) e+=h[Math.floor(Math.random()*16)]; return '0x'+s+'…'+e; }
+  now(){ return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
+
+  installment(amount, months){ const rate=0.055; const total=amount*(1+rate*(months/12)); return Math.round(total/months); }
+
+  buildVerdict(product, amount, tenor, opts){
+    opts = opts||{};
+    const months = tenor||24;
+    if(product==='personal'){
+      return { status:'eligible', statusLabel:'LIKELY ELIGIBLE',
+        min:Math.round(amount*0.9/100)*100, max:Math.round(amount*1.1/100)*100,
+        installment:this.installment(amount,months), tenor:months, confidence:'normal',
+        reasons:[
+          {name:'Debt-to-income · R-03', value:'31%', req:'limit 45%', pass:true},
+          {name:'Salary tenure · R-07', value:'3 yr 2 mo', req:'min 6 mo', pass:true},
+          {name:'Credit record · SIMAH · R-11', value:'Good', req:'min Fair', pass:true},
+        ] };
+    }
+    if(product==='card'){
+      return { status:'ineligible', statusLabel:'UNLIKELY TO QUALIFY',
+        min:null,max:null,installment:null,tenor:null, confidence:'normal',
+        reasons:[
+          {name:'Debt-to-income · R-03', value:'52%', req:'limit 45%', pass:false},
+          {name:'Salary tenure · R-07', value:'3 yr 2 mo', req:'min 6 mo', pass:true},
+          {name:'Credit record · SIMAH · R-11', value:'Good', req:'min Fair', pass:true},
+        ],
+        improvement:'Reducing your card balance by about SAR 2,400 would bring DTI to ~42% — within the 45% limit.' };
+    }
+    // car
+    if(opts.uploaded){
+      return { status:'eligible', statusLabel:'LIKELY ELIGIBLE',
+        min:Math.round(amount*0.9/100)*100, max:Math.round(amount*1.1/100)*100,
+        installment:this.installment(amount,months), tenor:months, confidence:'low',
+        reasons:[
+          {name:'Debt-to-income · R-03', value:'39%', req:'limit 45%', pass:true},
+          {name:'Salary tenure · R-07', value:'11 mo', req:'min 6 mo', pass:true},
+          {name:'Income verified · R-02', value:'Salary certificate', req:'required', pass:true},
+        ] };
+    }
+    return { status:'needsInfo', statusLabel:'NEEDS MORE INFO',
+      min:null,max:null,installment:null,tenor:null, confidence:'normal',
+      reasons:[
+        {name:'Debt-to-income · R-03', value:'39%', req:'limit 45%', pass:true},
+        {name:'Salary tenure · R-07', value:'11 mo', req:'min 6 mo', pass:true},
+        {name:'Income verified · R-02', value:'not on file', req:'required', pass:null},
+      ],
+      missing:'Salary certificate (last 3 months)' };
+  }
+
+  // ---------- chat orchestration ----------
+  push(msg){ this.setState(s=>({messages:[...s.messages, Object.assign({id:'m'+Date.now()+Math.random()}, msg)]})); }
+
+  startNewRequest(){
+    this.timers.forEach(t=>clearTimeout(t)); this.timers=[];
+    this.setState({ screen:'chat', firstVisit:false, stage:'product', product:null, amount:null, tenor:null,
+      messages:[], typing:false, statusPill:null, uploadSheet:false, uploadPhase:'idle', uploadPct:0, draft:'' });
+    this.later(()=>this.push({kind:'agent', text:'Hello Faisal. I can give you a quick pre-assessment on a loan. Which one are you interested in?'}), 260);
+  }
+
+  chooseProduct(p){
+    this.push({kind:'customer', text:this.productLabel(p)});
+    this.setState({product:p});
+    this.later(()=>{
+      this.push({kind:'agent', text: p==='card' ? 'Understood. How much of a limit increase are you looking for?' : 'Good choice. How much would you like to borrow?'});
+      this.setState({stage:'amount'});
+    }, 500);
+  }
+
+  chooseAmount(a){
+    this.push({kind:'customer', text:this.fmt(a)});
+    this.setState({amount:a});
+    if(this.state.product==='card'){
+      this.later(()=>this.runAssessment(a,null), 500);
+    } else {
+      this.later(()=>{ this.push({kind:'agent', text:'And over what period would you like to repay it?'}); this.setState({stage:'tenor'}); }, 500);
+    }
+  }
+
+  chooseTenor(t){
+    this.push({kind:'customer', text:t+' months'});
+    this.setState({tenor:t});
+    this.later(()=>this.runAssessment(this.state.amount, t), 480);
+  }
+
+  runAssessment(amount, tenor, opts){
+    this.setState({stage:'assessing', typing:true, typingText:'checking your salary history…'});
+    this.later(()=>this.setState({typingText:'verifying account balances…'}), 900);
+    this.later(()=>this.setState({typingText:'running eligibility rules…'}), 1800);
+    this.later(()=>{
+      const verdict = this.buildVerdict(this.state.product, amount, tenor, opts);
+      this.setState({typing:false, stage:'assessed'});
+      this.push({kind:'card', verdict, snapshotHash:this.hash()});
+    }, 2700);
+  }
+
+  tryDifferentAmount(){
+    this.push({kind:'agent', text:'Sure — pick a different amount and I\u2019ll re-run the estimate.'});
+    this.setState({stage:'amount'});
+  }
+
+  // free text
+  onDraftInput(e){ this.setState({draft:e.target.value}); }
+  onDraftKey(e){ if(e.key==='Enter') this.sendDraft(); }
+  sendDraft(){
+    const txt=(this.state.draft||'').trim(); if(!txt) return;
+    this.push({kind:'customer', text:txt}); this.setState({draft:''});
+    const num=parseInt(txt.replace(/[^0-9]/g,''),10);
+    if(this.state.stage==='amount'){
+      if(num && num>=1000){ this.later(()=>this.chooseAmountValue(num), 60); }
+      else { this.later(()=>this.push({kind:'agent', text:'I couldn\u2019t read that as an amount. Try a number like 10000, or tap an option below.'}), 500); }
+    } else if(this.state.stage==='product'){
+      this.later(()=>this.push({kind:'agent', text:'Please pick one of the products below so I can pull the right rules.'}), 500);
+    } else {
+      this.later(()=>this.push({kind:'agent', text:'You can tap one of the options below to continue.'}), 500);
+    }
+  }
+  chooseAmountValue(a){
+    this.setState({amount:a});
+    if(this.state.product==='card'){ this.runAssessment(a,null); }
+    else { this.push({kind:'agent', text:'And over what period would you like to repay it?'}); this.setState({stage:'tenor'}); }
+  }
+
+  // ---------- upload ----------
+  openUpload(){ this.setState({uploadSheet:true, uploadPhase:'idle', uploadPct:0}); }
+  closeUpload(){ if(this.state.uploadPhase!=='busy') this.setState({uploadSheet:false}); }
+  doUpload(){
+    this.setState({uploadPhase:'busy', uploadPct:0});
+    const tick=(p)=>{ this.setState({uploadPct:p}); };
+    [15,38,61,84,100].forEach((p,i)=> this.later(()=>tick(p), 260*(i+1)));
+    this.later(()=>{
+      this.setState({uploadSheet:false, uploadPhase:'idle'});
+      this.push({kind:'system', text:'📄 Salary certificate received'});
+      this.setState({typing:true, typingText:'document received, re-assessing…'});
+      this.later(()=>{
+        this.setState({typing:false});
+        this.push({kind:'card', verdict:this.buildVerdict('car', this.state.amount||20000, this.state.tenor||48, {uploaded:true}), snapshotHash:this.hash()});
+      }, 1600);
+    }, 1500);
+  }
+
+  // ---------- submit (only submit path) ----------
+  submit(card, forced){
+    const id = this.state.reqCounter+1;
+    const ts = this.now();
+    const v = card.verdict;
+    const req = {
+      id:'#'+id, caseId:'C-'+id, product:this.state.product, productLabel:this.productLabel(this.state.product),
+      amount:this.state.amount, tenor:this.state.tenor, verdict:v, snapshotHash:card.snapshotHash,
+      status:'under_review', date:'2 Jul 2026, '+ts, forced:!!forced,
+      transcript:this.state.messages.filter(m=>m.kind==='agent'||m.kind==='customer').map(m=>({role:m.kind,text:m.text})),
+      hasDocs: v.reasons.some(r=>/Income verified/.test(r.name)&&r.pass===true),
+    };
+    this.setState(s=>({
+      requests:[req,...s.requests],
+      reqCounter:id,
+      statusPill:'review',
+      stage:'submitted',
+      officerCases:[ this.caseFromReq(req), ...s.officerCases ],
+    }));
+    this.push({kind:'system', text:'Request '+req.id+' sent · '+ts});
+    this.later(()=>this.push({kind:'agent', text:'Your request is with the bank now — a pre-assessment only, the final decision rests with an officer. You\u2019ll usually hear back within a few hours.'}), 500);
+  }
+
+  caseFromReq(req){
+    const v=req.verdict;
+    const conf = v.confidence==='low'?'low':'normal';
+    return {
+      id:req.caseId, ref:'CUST·4471 (you)', product:req.productLabel, amount:req.amount,
+      ai:v.status, conf, wait:'just now', flagged:(conf==='low'||v.status!=='eligible'), needsDocs:false,
+      verdict:v, snapshotHash:req.snapshotHash, transcript:req.transcript, hasDocs:req.hasDocs,
+      brief: this.briefFor(req.productLabel, v, req.amount),
+      reqId:req.id, isCustomer:true,
+    };
+  }
+  briefFor(label, v, amount){
+    if(v.status==='eligible') return 'Customer requests '+this.productLabel(this.state.product||'personal')+' of '+this.fmt(amount)+'. All three rules pass'+(v.confidence==='low'?', but confidence is LOW because income tenure is short — recommend a close look.':'; profile is clean.')+' Estimated range '+this.fmt(v.min)+'–'+this.fmt(v.max).replace('SAR ','')+'.';
+    if(v.status==='needsInfo') return 'Customer requests '+label+' of '+this.fmt(amount)+'. Income could not be verified from file — a salary certificate is required before a reliable estimate.';
+    return 'Customer requests '+label+' of '+this.fmt(amount)+'. Fails R-03 (DTI 52% vs 45% limit). Submitted for human review despite the pre-assessment.';
+  }
+
+  // ---------- requests / detail ----------
+  openRequests(){ this.setState({screen:'requests'}); }
+  openRequestDetail(id){ this.setState({screen:'requestDetail', selectedRequestId:id}); }
+
+  // ---------- officer ----------
+  seedCases(){
+    return [
+      {id:'C-4817', ref:'CUST·8891', product:'Personal loan', amount:15000, ai:'eligible', conf:'normal', wait:'2h 10m', flagged:false, needsDocs:false,
+        snapshotHash:'0x3B1…9AC',
+        verdict:{status:'eligible',statusLabel:'LIKELY ELIGIBLE',min:13500,max:16500,installment:665,tenor:24,confidence:'normal',reasons:[{name:'Debt-to-income · R-03',value:'28%',req:'limit 45%',pass:true},{name:'Salary tenure · R-07',value:'5 yr',req:'min 6 mo',pass:true},{name:'Credit record · SIMAH · R-11',value:'Excellent',req:'min Fair',pass:true}]},
+        transcript:[{role:'agent',text:'Which loan can I check for you?'},{role:'customer',text:'Personal loan'},{role:'customer',text:'SAR 15,000 over 24 months'}], hasDocs:false,
+        brief:'Personal loan of SAR 15,000. All rules pass with strong margins; SIMAH excellent. Straightforward approval candidate.'},
+      {id:'C-4818', ref:'CUST·2043', product:'Car loan', amount:60000, ai:'needsInfo', conf:'normal', wait:'1h 40m', flagged:false, needsDocs:true,
+        snapshotHash:'0xA20…4F1',
+        verdict:{status:'needsInfo',statusLabel:'NEEDS MORE INFO',min:null,max:null,installment:null,tenor:null,confidence:'normal',reasons:[{name:'Debt-to-income · R-03',value:'41%',req:'limit 45%',pass:true},{name:'Salary tenure · R-07',value:'8 mo',req:'min 6 mo',pass:true},{name:'Income verified · R-02',value:'not on file',req:'required',pass:null}],missing:'Salary certificate'},
+        transcript:[{role:'customer',text:'Car loan, SAR 60,000'},{role:'agent',text:'I need a salary certificate to verify income.'}], hasDocs:false,
+        brief:'Car loan of SAR 60,000. DTI and tenure pass, but income is unverified. Awaiting salary certificate from the customer.'},
+      {id:'C-4819', ref:'CUST·5560', product:'Card limit increase', amount:8000, ai:'ineligible', conf:'low', wait:'55m', flagged:true, needsDocs:false,
+        snapshotHash:'0x7C4…21D',
+        verdict:{status:'ineligible',statusLabel:'UNLIKELY TO QUALIFY',min:null,max:null,installment:null,tenor:null,confidence:'low',reasons:[{name:'Debt-to-income · R-03',value:'49%',req:'limit 45%',pass:false},{name:'Salary tenure · R-07',value:'1 yr 4 mo',req:'min 6 mo',pass:true},{name:'Credit record · SIMAH · R-11',value:'Fair',req:'min Fair',pass:true}]},
+        transcript:[{role:'customer',text:'Increase my card limit to SAR 8,000'},{role:'agent',text:'Your DTI is slightly over the limit.'}], hasDocs:false,
+        brief:'Card limit increase to SAR 8,000. Fails R-03 (DTI 49%). Borderline — customer asked for human review. LOW confidence.'},
+      {id:'C-4820', ref:'CUST·7712', product:'Personal loan', amount:25000, ai:'eligible', conf:'low', wait:'38m', flagged:true, needsDocs:false,
+        snapshotHash:'0x5E8…B03',
+        verdict:{status:'eligible',statusLabel:'LIKELY ELIGIBLE',min:22500,max:27500,installment:1140,tenor:24,confidence:'low',reasons:[{name:'Debt-to-income · R-03',value:'43%',req:'limit 45%',pass:true},{name:'Salary tenure · R-07',value:'7 mo',req:'min 6 mo',pass:true},{name:'Credit record · SIMAH · R-11',value:'Fair',req:'min Fair',pass:true}]},
+        transcript:[{role:'customer',text:'Personal loan SAR 25,000'},{role:'agent',text:'You are close to the DTI limit.'}], hasDocs:false,
+        brief:'Personal loan of SAR 25,000. All rules pass but every margin is thin (DTI 43%, tenure 7 mo). LOW confidence — recommend close review.'},
+    ];
+  }
+  setQueueFilter(f){ this.setState({queueFilter:f}); }
+  openCase(id){
+    const c=this.state.officerCases.find(x=>x.id===id);
+    this.setState(s=>({ screen:'officerCase', selectedCaseId:id, officerReason:'', caseDecision:null, draftReady:false, draftNotification:'', copilotDraft:'', showCopilot:true,
+      copilots: Object.assign({}, s.copilots, s.copilots[id]?{}:{[id]:[
+        {role:'agent', text:'I\u2019ve loaded '+id+'. Ask me anything about the rules — e.g. "why did R-07 pass?"'},
+      ]}) }));
+  }
+  backQueue(){ this.setState({screen:'officerQueue', selectedCaseId:null}); }
+  toggleCopilot(){ this.setState(s=>({showCopilot:!s.showCopilot})); }
+  onReasonInput(e){ this.setState({officerReason:e.target.value}); }
+
+  decide(type){
+    if(!(this.state.officerReason||'').trim()) return;
+    const c=this.state.officerCases.find(x=>x.id===this.state.selectedCaseId);
+    const reason=this.state.officerReason.trim();
+    let draft='';
+    if(type==='approve'){
+      const amt = c.verdict.max ? c.verdict.max : c.amount;
+      draft='Dear customer, good news — your '+c.product.toLowerCase()+' request has been approved for '+this.fmt(amt)+(c.verdict.tenor?(' over '+c.verdict.tenor+' months'):'')+'. '+reason+' Please continue to the contract step to finalise.';
+    } else if(type==='decline'){
+      draft='Dear customer, after review we are unable to approve your '+c.product.toLowerCase()+' request at this time. '+reason+' You are welcome to reapply once your circumstances change.';
+    } else {
+      draft='Dear customer, to continue reviewing your '+c.product.toLowerCase()+' request we need an additional document. '+reason+' Please upload it from the chat and we\u2019ll pick the review straight back up.';
+    }
+    this.setState({caseDecision:{type,reason}, draftNotification:draft, draftReady:true});
+  }
+  onDraftEdit(e){ this.setState({draftNotification:e.target.value}); }
+
+  confirmSend(){
+    const c=this.state.officerCases.find(x=>x.id===this.state.selectedCaseId);
+    const dec=this.state.caseDecision; if(!dec) return;
+    // update officer case
+    this.setState(s=>({ officerCases:s.officerCases.map(x=>x.id===c.id?Object.assign({},x,{sent:true, decisionType:dec.type}):x) }));
+    // if it's the customer's own case, reflect into their app
+    if(c.isCustomer){
+      const amt=c.verdict.max?c.verdict.max:c.amount;
+      this.setState(s=>({
+        requests:s.requests.map(r=>r.id===c.reqId?Object.assign({},r,{status:dec.type==='approve'?'approved':dec.type==='decline'?'declined':'needs_docs', decision:{type:dec.type,reason:dec.reason,amount:amt,officer:'L. Nassar',text:this.state.draftNotification}}):r),
+        statusPill: dec.type==='approve'?'approved':dec.type==='decline'?'declined':'docs',
+        homeBadge:true,
+        pushToast:{type:dec.type},
+      }));
+      // append decision bubble to chat thread
+      this.push({kind:'decision', decType:dec.type, officer:'L. NASSAR', reason:dec.reason, amount:amt, tenor:c.verdict.tenor, body:this.state.draftNotification});
+      if(dec.type==='docs'){ this.later(()=>this.setState({uploadSheet:true, uploadPhase:'idle', uploadPct:0}), 400); }
+    }
+  }
+  openPush(){ this.setState({pushToast:null, homeBadge:false, screen:'chat'}); }
+
+  // copilot
+  onCopilotInput(e){ this.setState({copilotDraft:e.target.value}); }
+  onCopilotKey(e){ if(e.key==='Enter') this.copilotSend(); }
+  copilotSend(){
+    const q=(this.state.copilotDraft||'').trim(); if(!q) return;
+    const id=this.state.selectedCaseId;
+    let a='I can only reason over the rules attached to this case.';
+    const lc=q.toLowerCase();
+    if(lc.includes('r-07')||lc.includes('tenure')) a='R-07 (salary tenure) passed because the customer\u2019s employment on file exceeds the 6-month minimum. It is the thinnest margin on LOW-confidence cases.';
+    else if(lc.includes('r-03')||lc.includes('dti')||lc.includes('debt')) a='R-03 (debt-to-income) compares total monthly obligations to income. The 45% ceiling is a hard rule — anything above it fails automatically.';
+    else if(lc.includes('confidence')||lc.includes('low')) a='Confidence is LOW when one or more passing rules sit within 3 points of their threshold, so small data errors could flip the result. That\u2019s why it\u2019s flagged for you.';
+    else if(lc.includes('income')||lc.includes('r-02')) a='R-02 (income verification) requires a salary certificate on file. Once uploaded and verified, the estimate firms up.';
+    this.setState(s=>({ copilotDraft:'', copilots:Object.assign({},s.copilots,{[id]:[...(s.copilots[id]||[]),{role:'customer',text:q},{role:'agent',text:a}]}) }));
+  }
+
+  // ---------- view mapping ----------
+  statusStyle(status){
+    if(status==='eligible') return {bg:'#E7F3EC',fg:'#145c3f',icon:'✓'};
+    if(status==='needsInfo') return {bg:'#FBEFD5',fg:'#7A4A00',icon:'!'};
+    if(status==='ineligible') return {bg:'#F8E6E2',fg:'#8A2A20',icon:'✕'};
+    return {bg:'#ECEAE6',fg:'#4B4B4B',icon:'•'};
+  }
+  reasonView(r){
+    if(r.pass===true) return {chipBg:'#E7F3EC',chipFg:'#1f7a54',symbol:'✓',detailColor:'#1f7a54',name:r.name,detail:r.value+' · '+r.req};
+    if(r.pass===false) return {chipBg:'#F8E6E2',chipFg:'#B23A2E',symbol:'✕',detailColor:'#B23A2E',name:r.name,detail:r.value+' · '+r.req};
+    return {chipBg:'#ECEAE6',chipFg:'#6E6E6E',symbol:'•',detailColor:'#8b6b47',name:r.name,detail:r.value+' · '+r.req};
+  }
+  cardCTA(v){
+    if(v.status==='eligible') return {label:'Send request to the bank', style:'primary', action:'submit'};
+    if(v.status==='needsInfo') return {label:'Upload document', style:'primary', action:'upload'};
+    return {label:'Submit anyway for human review', style:'secondary', action:'submitForced'};
+  }
+  mapCard(m){
+    const v=m.verdict; const ss=this.statusStyle(v.status); const cta=this.cardCTA(v);
+    const primaryStyle = cta.style==='primary'
+      ? 'width:100%;border:none;background:linear-gradient(135deg,#8b5e34,#603808);color:#ffedd8;font-weight:600;font-size:14.5px;padding:13px 0;border-radius:13px;cursor:pointer;font-family:\'IBM Plex Sans\',sans-serif;box-shadow:0 8px 18px -10px rgba(96,56,8,.7)'
+      : 'width:100%;border:1.5px solid #B23A2E;background:#fff;color:#B23A2E;font-weight:600;font-size:14px;padding:12px 0;border-radius:13px;cursor:pointer;font-family:\'IBM Plex Sans\',sans-serif';
+    const onPrimary = cta.action==='submit'? (()=>this.submit(m,false))
+      : cta.action==='upload'? (()=>this.openUpload())
+      : (()=>this.submit(m,true));
+    return {
+      isCard:true, isAgent:false,isCustomer:false,isSystem:false,isDecision:false,
+      statusLabel:v.statusLabel, stripBg:ss.bg, stripFg:ss.fg, stripIcon:ss.icon,
+      confLow: v.confidence==='low',
+      showRange: !!v.min, rangeLabel: v.min? ('≈ '+this.fmt(v.min)+' – '+Number(v.max).toLocaleString('en-US')):'',
+      installLabel: v.installment? ('≈ '+this.fmt(v.installment)+' / month · '+v.tenor+' months') : '',
+      reasons: v.reasons.map(r=>this.reasonView(r)),
+      improvement: v.improvement||'', missing: v.missing||'',
+      primaryLabel:cta.label, primaryStyle, onPrimary,
+      onWhatIf: ()=>this.tryDifferentAmount(),
+      showSnapshot:true, snapshotHash:m.snapshotHash,
+    };
+  }
+  mapDecision(m){
+    const chip = m.decType==='approve'?{bg:'#E7F3EC',fg:'#145c3f',label:'APPROVED'}
+      : m.decType==='decline'?{bg:'#F8E6E2',fg:'#8A2A20',label:'DECLINED'}
+      : {bg:'#FBEFD5',fg:'#7A4A00',label:'DOCUMENTS NEEDED'};
+    return {
+      isDecision:true, isAgent:false,isCustomer:false,isSystem:false,isCard:false,
+      officer:m.officer, decChipBg:chip.bg, decChipFg:chip.fg, decLabel:chip.label,
+      decBody:m.body, reason:m.reason,
+      showContract: m.decType==='approve', onContract:()=>this.setState({}),
+    };
+  }
+  mapMessages(){
+    return this.state.messages.map(m=>{
+      if(m.kind==='card') return this.mapCard(m);
+      if(m.kind==='decision') return this.mapDecision(m);
+      return {
+        isAgent:m.kind==='agent', isCustomer:m.kind==='customer', isSystem:m.kind==='system',
+        isCard:false, isDecision:false, text:m.text,
+      };
+    });
+  }
+
+  timelineFor(req){
+    const order=['pre','submitted','review','decision'];
+    const map={pre:0,submitted:1,review:2,decision:3};
+    let cur = req.status==='under_review'?2 : (req.status==='approved'||req.status==='declined'||req.status==='needs_docs')?3 : 1;
+    const steps=[
+      {title:'Pre-assessed', sub:'Estimate generated in chat'},
+      {title:'Submitted', sub:req.date},
+      {title:'Under review', sub: cur>=2?'With a bank officer':'Waiting'},
+      {title:'Decision', sub: cur>=3? (req.decision? (req.decision.type==='approve'?'Approved by officer':req.decision.type==='decline'?'Declined by officer':'More documents requested'):'Decided') : 'Pending'},
+    ];
+    return steps.map((s,i)=>{
+      const done = i<cur, active=i===cur;
+      const on = done||active;
+      return Object.assign({}, s, {
+        mark: done?'✓':(i+1)+'',
+        dotBg: on?'#8b5e34':'#f2e6d3', dotFg: on?'#ffedd8':'#bda079', dotBorder:on?'#8b5e34':'#e7d3ba',
+        lineBg: done?'#8b5e34':'#e7d3ba',
+        titleColor:on?'#4a2f16':'#b39a78',
+      });
+    });
+  }
+
+  requestChip(status){
+    if(status==='approved') return {bg:'#E7F3EC',fg:'#145c3f',text:'APPROVED'};
+    if(status==='declined') return {bg:'#F8E6E2',fg:'#8A2A20',text:'DECLINED'};
+    if(status==='needs_docs') return {bg:'#FBEFD5',fg:'#7A4A00',text:'NEEDS DOCS'};
+    return {bg:'#ECEAE6',fg:'#4B4B4B',text:'UNDER REVIEW'};
+  }
+
+  renderVals(){
+    const s=this.state;
+    const screen=s.screen;
+    const phone=['home','landing','chat','requests','requestDetail'].includes(screen);
+
+    // nav
+    const navDefs=[['home','Bank Home'],['landing','Landing'],['chat','Chat'],['requests','My Requests'],['officerQueue','Officer Queue']];
+    const navItems=navDefs.map(([k,label])=>{
+      const active = screen===k || (k==='requests'&&screen==='requestDetail') || (k==='officerQueue'&&screen==='officerCase');
+      return { label, onClick:()=>{ if(k==='chat'&&s.messages.length===0){ this.startNewRequest(); } else { this.setState({screen:k}); } },
+        style:'border:none;cursor:pointer;font-family:\'IBM Plex Sans\',sans-serif;font-size:12px;font-weight:600;padding:6px 12px;border-radius:9px;'+(active?'background:#e7bc91;color:#4a2f16':'background:rgba(255,237,216,.1);color:#e7bc91') };
+    });
+
+    // chat chips
+    let chips=[], chipsHint='';
+    if(s.stage==='product'){ chipsHint='Choose a product'; chips=[['personal','Personal loan'],['car','Car loan'],['card','Card limit increase']].map(([k,l])=>({label:l,onClick:()=>this.chooseProduct(k)})); }
+    else if(s.stage==='amount'){ chipsHint='Choose an amount — or type your own'; chips=[5000,10000,20000].map(a=>({label:this.fmt(a),onClick:()=>this.chooseAmount(a)})); }
+    else if(s.stage==='tenor'){ chipsHint='Choose a repayment period'; chips=[12,24,48].map(t=>({label:t+' months',onClick:()=>this.chooseTenor(t)})); }
+
+    // status pill
+    const pillMap={ review:{bg:'#ECEAE6',fg:'#4B4B4B',border:'#D9D4CC',text:'WITH THE BANK — UNDER REVIEW',wrap:'#f6ecdc'},
+      approved:{bg:'#E7F3EC',fg:'#145c3f',border:'#BFE0CD',text:'APPROVED BY OFFICER',wrap:'#f6ecdc'},
+      declined:{bg:'#F8E6E2',fg:'#8A2A20',border:'#E7C3BB',text:'DECLINED BY OFFICER',wrap:'#f6ecdc'},
+      docs:{bg:'#FBEFD5',fg:'#7A4A00',border:'#EAD3A0',text:'OFFICER REQUESTED DOCUMENTS',wrap:'#f6ecdc'} };
+    const pill = s.statusPill? pillMap[s.statusPill] : null;
+
+    // push
+    let pushTitle='',pushBody='';
+    if(s.pushToast){ const t=s.pushToast.type; pushTitle = t==='approve'?'A decision on your request':t==='decline'?'A decision on your request':'Action needed on your request'; pushBody = t==='approve'?'An officer has reviewed and responded — tap to view.': t==='decline'?'An officer has reviewed your request — tap to view.':'The bank needs one more document — tap to continue.'; }
+
+    // requests
+    const viewRequests=s.requests.map(r=>{ const c=this.requestChip(r.status); return {
+      productLabel:r.productLabel, amountLabel: r.amount?this.fmt(r.amount):'—', id:r.id, date:r.date,
+      chipBg:c.bg,chipFg:c.fg,chipText:c.text, onOpen:()=>this.openRequestDetail(r.id) }; });
+
+    // detail
+    let detail=null;
+    if(screen==='requestDetail'){
+      const r=s.requests.find(x=>x.id===s.selectedRequestId);
+      if(r){ const ss=this.statusStyle(r.verdict.status);
+        detail={ productLabel:r.productLabel, id:r.id, amountLabel:r.amount?this.fmt(r.amount):'—',
+          timeline:this.timelineFor(r),
+          snapStatus:r.verdict.statusLabel, snapStatusColor:ss.fg,
+          snapRange: r.verdict.min? ('≈ '+this.fmt(r.verdict.min)+' – '+Number(r.verdict.max).toLocaleString('en-US')) : 'Not estimated',
+          snapAmount:r.amount?this.fmt(r.amount):'—', snapshotHash:r.snapshotHash }; }
+    }
+
+    // officer queue
+    const filtered = s.officerCases.filter(c=> s.queueFilter==='all'?true : s.queueFilter==='flagged'?c.flagged : c.needsDocs);
+    const sorted=[...filtered].sort((a,b)=> (a.conf==='low'?0:1)-(b.conf==='low'?0:1));
+    const aiChip=(ai)=>{ const m=this.statusStyle(ai); const lbl=ai==='eligible'?'LIKELY ELIGIBLE':ai==='needsInfo'?'NEEDS INFO':ai==='ineligible'?'UNLIKELY':'—'; return {bg:m.bg,fg:m.fg,label:lbl}; };
+    const viewQueue=sorted.map(c=>{ const a=aiChip(c.ai); const low=c.conf==='low'; return {
+      id:c.id, ref:c.ref, product:c.product, amountLabel:this.fmt(c.amount),
+      aiBg:a.bg,aiFg:a.fg,aiLabel:a.label,
+      confBg: low?'#FBEFD5':'#EFEFEF', confFg: low?'#7A4A00':'#7a7a7a', confLabel: low?'LOW':'NORMAL',
+      rowBg: c.isCustomer?'#FFF9EF':(low?'#FEF6E4':'#fff'), rowAccent: c.isCustomer?'#8b5e34':(low?'#B26A00':'transparent'),
+      waitColor: low?'#B26A00':'#8b6b47', wait:c.wait, onOpen:()=>this.openCase(c.id) }; });
+    const queueFilters=[['all','All'],['flagged','Flagged'],['needs','Needs documents']].map(([k,l])=>({label:l,onClick:()=>this.setQueueFilter(k==='needs'?'needs':k),
+      style:'border:1px solid #d4a276;cursor:pointer;font-family:\'IBM Plex Sans\',sans-serif;font-size:12.5px;font-weight:600;padding:7px 15px;border-radius:10px;'+(((k==='needs'?'needs':k)===s.queueFilter)?'background:#8b5e34;color:#ffedd8;border-color:#8b5e34':'background:#fff;color:#6f4518') }));
+
+    // officer case
+    let caseView=null, copilotView=[], notDecided=true, isDecided=false, decidedLabel='',decidedBg='',decidedFg='',decidedNote='',sentNote='';
+    let approveStyle,declineStyle,docsStyle,reasonBorder='#e7bc91';
+    let copilotToggleLabel = s.showCopilot?'Hide copilot ›':'‹ Show copilot';
+    if(screen==='officerCase'){
+      const c=s.officerCases.find(x=>x.id===s.selectedCaseId);
+      if(c){ const ss=this.statusStyle(c.verdict.status); const v=c.verdict;
+        caseView={ id:c.id, ref:c.ref, product:c.product, amountLabel:this.fmt(c.amount), brief:c.brief,
+          statusLabel:v.statusLabel, stripBg:ss.bg, stripFg:ss.fg, stripIcon:ss.icon, confLow:v.confidence==='low',
+          showRange:!!v.min, rangeLabel: v.min?('≈ '+this.fmt(v.min)+' – '+Number(v.max).toLocaleString('en-US')):'Not estimated',
+          installLabel: v.installment?('≈ '+this.fmt(v.installment)+' / month · '+v.tenor+' months'):'',
+          reasons:v.reasons.map(r=>this.reasonView(r)), snapshotHash:c.snapshotHash,
+          transcript:(c.transcript||[]).map(t=>({ justify:t.role==='customer'?'flex-end':'flex-start',
+            bubbleBg:t.role==='customer'?'#8b5e34':'#f6ecdc', bubbleFg:t.role==='customer'?'#fff6ea':'#4a3420',
+            bubbleBorder:t.role==='customer'?'none':'1px solid #eadbc4', text:t.text })),
+          hasDocs:c.hasDocs, noDocs:!c.hasDocs };
+        copilotView=(s.copilots[c.id]||[]).map(cp=>({ justify:cp.role==='customer'?'flex-end':'flex-start',
+          bg:cp.role==='customer'?'#8b5e34':'rgba(255,237,216,.12)', fg:cp.role==='customer'?'#fff6ea':'#f3d5b5', text:cp.text }));
+        const reasonOk=(s.officerReason||'').trim().length>0;
+        reasonBorder = reasonOk?'#bc8a5f':'#e0b98f';
+        const dis='opacity:.45;cursor:not-allowed;';
+        approveStyle='border:none;font-family:\'IBM Plex Sans\',sans-serif;font-size:13.5px;font-weight:600;padding:12px 18px;border-radius:11px;color:#fff;background:#1f7a54;'+(reasonOk?'cursor:pointer;':dis);
+        declineStyle='border:none;font-family:\'IBM Plex Sans\',sans-serif;font-size:13.5px;font-weight:600;padding:12px 18px;border-radius:11px;color:#fff;background:#B23A2E;'+(reasonOk?'cursor:pointer;':dis);
+        docsStyle='font-family:\'IBM Plex Sans\',sans-serif;font-size:13.5px;font-weight:600;padding:12px 18px;border-radius:11px;color:#7A4A00;background:#FBEFD5;border:1px solid #EAD3A0;'+(reasonOk?'cursor:pointer;':dis);
+        if(s.caseDecision){ notDecided=false; isDecided=true; const t=s.caseDecision.type; const chip=this.requestChip(t==='approve'?'approved':t==='decline'?'declined':'needs_docs');
+          decidedLabel=chip.text; decidedBg=chip.bg; decidedFg=chip.fg; decidedNote='Reason: '+s.caseDecision.reason;
+          sentNote = c.sent? '✓ Sent to customer' : 'Draft ready in copilot →'; }
+      }
+    }
+
+    return {
+      showNav: this.props.showNav!==false,
+      navItems,
+      isPhone:phone,
+      screenHome:screen==='home', screenLanding:screen==='landing', screenChat:screen==='chat',
+      screenRequests:screen==='requests', screenRequestDetail:screen==='requestDetail',
+      screenQueue:screen==='officerQueue', screenCase:screen==='officerCase',
+      statusBarColor: (screen==='home')?'#ffedd8':'#4a2f16',
+      statusBarBg: (screen==='home')?'transparent':'#FBF4EA',
+
+      // home
+      homeBadge:s.homeBadge,
+      homeTiles:[{icon:'⇄',label:'Transfers'},{icon:'▭',label:'Cards'},{icon:'≡',label:'Bills'},{icon:'☆',label:'Beneficiaries'},{icon:'⤓',label:'Statements'},{icon:'⋯',label:'More'}],
+      onOpenAssistant:()=>{ this.setState({screen: s.firstVisit?'landing':(s.messages.length?'chat':'landing')}); },
+
+      // landing
+      consentBorder: s.consent?'#bc8a5f':'#f0e2ce',
+      consentBoxBorder: s.consent?'#8b5e34':'#d4a276', consentBoxBg: s.consent?'#8b5e34':'#fff', consentMark: s.consent?'✓':'',
+      onToggleConsent:()=>this.setState(st=>({consent:!st.consent})),
+      startBtnStyle: 'border:none;color:#ffedd8;font-weight:600;font-size:15px;padding:14px 0;border-radius:14px;font-family:\'IBM Plex Sans\',sans-serif;'+(s.consent?'cursor:pointer;background:linear-gradient(135deg,#8b5e34,#603808);box-shadow:0 10px 22px -10px rgba(96,56,8,.7)':'cursor:not-allowed;background:#cbb596'),
+      onStartRequest:()=>{ if(s.consent||s.messages.length){ this.startNewRequest(); } },
+      onOpenRequests:()=>this.openRequests(),
+      onBackHome:()=>this.setState({screen:'home'}),
+      onBackLanding:()=>this.setState({screen:'landing'}),
+
+      // chat
+      viewMessages:this.mapMessages(),
+      typing:s.typing, typingText:s.typingText,
+      chips, chipsHint, hasChips:chips.length>0,
+      statusPill: !!pill, pillBg:pill&&pill.bg, pillFg:pill&&pill.fg, pillBorder:pill&&pill.border, pillText:pill&&pill.text, pillWrapBg:pill&&pill.wrap,
+      draft:s.draft, onDraftInput:(e)=>this.onDraftInput(e), onDraftKey:(e)=>this.onDraftKey(e), onSendDraft:()=>this.sendDraft(),
+      onOpenUpload:()=>this.openUpload(),
+      uploadSheet:s.uploadSheet, uploadIdle:s.uploadPhase==='idle', uploadBusy:s.uploadPhase==='busy',
+      uploadPct:s.uploadPct, uploadWidth:s.uploadPct+'%',
+      uploadStatusText: s.uploadPct>=100?'received, re-assessing…':'uploading securely…',
+      onDoUpload:()=>this.doUpload(), onCloseUpload:()=>this.closeUpload(),
+
+      // push
+      pushToast:!!s.pushToast, pushTitle, pushBody, onOpenPush:()=>this.openPush(),
+
+      // requests
+      viewRequests, noRequests:s.requests.length===0,
+      detail, onBackRequests:()=>this.setState({screen:'requests'}),
+
+      // officer
+      queueFilters, viewQueue, queueEmpty:viewQueue.length===0,
+      caseView, copilotView, copilotToggleLabel, showCopilot:s.showCopilot,
+      onBackQueue:()=>this.backQueue(), onToggleCopilot:()=>this.toggleCopilot(),
+      officerReason:s.officerReason, onReasonInput:(e)=>this.onReasonInput(e), reasonBorder,
+      onApprove:()=>this.decide('approve'), onDecline:()=>this.decide('decline'), onRequestDocs:()=>this.decide('docs'),
+      approveStyle,declineStyle,docsStyle,
+      notDecided, isDecided, decidedLabel,decidedBg,decidedFg,decidedNote,sentNote,
+      draftReady:s.draftReady, draftNotification:s.draftNotification, onDraftEdit:(e)=>this.onDraftEdit(e), onConfirmSend:()=>this.confirmSend(),
+      copilotDraft:s.copilotDraft, onCopilotInput:(e)=>this.onCopilotInput(e), onCopilotKey:(e)=>this.onCopilotKey(e), onCopilotSend:()=>this.copilotSend(),
+    };
+  }
+}
+</script>
+</body>
+</html>

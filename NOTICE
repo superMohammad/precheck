@@ -1,0 +1,63 @@
+PreCheck — AI loan pre-assessment with a deterministic rule engine
+Copyright 2026 Team MMYR
+
+This product includes software developed by Team MMYR
+(Mohammed Almalki, Mohammed Albalawi, Yasser Altayyari, Rayan Alzahrani).
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this file except in compliance with the License. You may obtain a copy of
+the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+THIRD-PARTY NOTICES
+--------------------------------------------------------------------------------
+
+Thmanyah font family
+--------------------
+Copyright (c) 2026, Thmanyah Publishing and Distribution
+https://thmanyah.com  ·  ask@thmanyah.com
+Reserved Font Name "thmanyah".
+
+The Thmanyah fonts are NOT covered by the Apache-2.0 license above and are NOT
+redistributed in this repository. Its license permits embedding the fonts in a
+compiled product, but prohibits redistributing the font files themselves:
+
+    "Redistribute, share, upload, host, or make the Font Software available
+     for download on any website, server, digital platform, or file-sharing
+     service."
+
+Accordingly the .woff2 files are excluded via .gitignore. The full license text
+is retained at design/fonts/thmanyah/LICENSE.pdf for reference. To restore the
+Arabic display typography locally, download the family from https://thmanyah.com
+and place the files as described in the "Fonts" section of README.md. Without
+them the application falls back to a system Arabic font and remains fully
+functional.
+
+Screenshots and the demo video in this repository were rendered with the fonts
+installed, which the license expressly permits ("Embed the Font Software in
+documents, applications, or products you create").
+
+Dataset — bank_data.csv
+-----------------------
+dataset/bank_data.csv (4,446 rows) is derived from the open Spanish
+CreditScoring dataset. It contains no personal or identifying information: every
+column is numeric and anonymized (defaulted, age, monthly_income, dti,
+loan_amount, tenor_months, installment, amount_to_monthly_income).
+
+Salary tenure, SIMAH credit grade, and the income-verified flag are NOT present
+in the source data. They are synthesized per row by a deterministic RNG in
+server/scripts/seed_db.py and are labelled as synthetic wherever they are
+reported. See server/docs/backtest.md.
+
+All customer names appearing in the application (Nora Al-Harbi, Khalid
+Al-Zahrani, Mona Al-Shammari, Yousef Al-Dossari) are fictional demo personas.
+
+Other third-party components
+----------------------------
+Fonts served via @fontsource (Spectral, IBM Plex Sans, IBM Plex Mono) are
+licensed under the SIL Open Font License 1.1.
+
+Runtime and build dependencies retain their own licenses; see
+loan-assistant/package.json and server/pyproject.toml.

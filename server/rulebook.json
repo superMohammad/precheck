@@ -1,0 +1,29 @@
+{
+  "version": "2026.07-r1",
+  "dti_ceiling_pct": 45,
+  "dti_low_band_pct": 5,
+  "min_salary_tenure_months": 6,
+  "tenure_low_band_months": 2,
+  "min_simah": "fair",
+  "improvement_target_offset_pct": 3,
+  "annual_flat_rate": 0.055,
+  "default_tenor_months": 24,
+  "target_approved_default": 0.19,
+  "rules_by_product": {
+    "personal": [
+      "dti",
+      "salaryTenure",
+      "simah"
+    ],
+    "card": [
+      "dti",
+      "salaryTenure",
+      "simah"
+    ],
+    "car": [
+      "dti",
+      "salaryTenure",
+      "incomeVerified"
+    ]
+  }
+}

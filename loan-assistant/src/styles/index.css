@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Thmanyah Sans"; src: url("../assets/fonts/thmanyah/thmanyahsans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url("../assets/fonts/thmanyah/thmanyahsans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url("../assets/fonts/thmanyah/thmanyahsans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url("../assets/fonts/thmanyah/thmanyahserifdisplay-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url("../assets/fonts/thmanyah/thmanyahserifdisplay-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url("../assets/fonts/thmanyah/thmanyahserifdisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+@theme {
+  --font-display: "Spectral", serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* brand browns, dark → light */
+  --color-brown-950: #241708;
+  --color-brown-900: #4a2f16;
+  --color-brown-800: #603808;
+  --color-brown-700: #6f4518;
+  --color-brown-600: #8b5e34;
+  --color-brown-500: #a47148;
+  --color-brown-400: #bc8a5f;
+  --color-brown-300: #d4a276;
+  --color-brown-200: #e7bc91;
+  --color-cream: #ffedd8;
+
+  /* surfaces */
+  --color-paper: #FBF4EA;
+  --color-paper-2: #f6ecdc;
+  --color-console: #FBF6EE;
+  --color-inset: #f7efe2;
+  --color-warmwhite: #fff6ea;
+  --color-warmwhite-2: #fff8ef;
+  --color-soft: #f6ead8;
+  --color-disabled: #cbb596;
+
+  /* text */
+  --color-ink: #3d2915;
+  --color-ink-2: #4a3420;
+  --color-ink-3: #5b4326;
+  --color-sub: #8b6b47;
+  --color-sub-2: #6f5233;
+
+  /* borders */
+  --color-line-1: #f0e2ce;
+  --color-line-2: #eadbc4;
+  --color-line-3: #efe0cb;
+  --color-line-4: #e7d6bd;
+  --color-dash: #e2d1b8;
+  --color-row: #f4ecdf;
+
+  /* semantic status */
+  --color-ok-bg: #E7F3EC;   --color-ok-fg: #145c3f;   --color-ok-chip: #1f7a54;  --color-ok-line: #BFE0CD;
+  --color-warn-bg: #FBEFD5; --color-warn-fg: #7A4A00; --color-warn-strong: #B26A00; --color-warn-line: #EAD3A0;
+  --color-danger-bg: #F8E6E2; --color-danger-fg: #8A2A20; --color-danger-strong: #B23A2E; --color-danger-line: #E7C3BB;
+  --color-neutral-bg: #ECEAE6; --color-neutral-fg: #4B4B4B; --color-neutral-line: #D9D4CC; --color-neutral-chip: #6E6E6E;
+  --color-online: #3f9268;
+}
+
+/* Arabic locale swaps font roles to Thmanyah (task requirement) */
+:lang(ar) { --font-display: "Thmanyah Serif Display", "Spectral", serif; --font-body: "Thmanyah Sans", "IBM Plex Sans", system-ui, sans-serif; }
+
+@layer base {
+  body { font-family: var(--font-body); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+}
+
+@utility bg-page { background: radial-gradient(120% 90% at 50% 0%, #ead6bd 0%, #ddc4a4 60%, #cdae88 100%); }
+@utility bg-bar { background: linear-gradient(90deg, #4a2f16, #603808); }
+@utility bg-primary-grad { background: linear-gradient(135deg, #8b5e34, #603808); }
+@utility bg-header-grad { background: linear-gradient(160deg, #603808, #8b5e34); }
+@utility bg-bubble-customer { background: linear-gradient(135deg, #8b5e34, #6f4518); }
+@utility bg-tile-grad { background: linear-gradient(135deg, #e7bc91, #bc8a5f); }
+@utility bg-featured-grad { background: linear-gradient(135deg, #fff, #fff6ea); }
+@utility bg-upload-bar { background: linear-gradient(90deg, #8b5e34, #bc8a5f); }
+@utility bg-confirm-grad { background: linear-gradient(135deg, #bc8a5f, #8b5e34); }
+
+@keyframes dotPulse { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes sheetUp { from { transform: translateY(101%); } to { transform: translateY(0); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes barGrow { from { width: 0; } }
+@keyframes softPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(178,106,0,.5); } 50% { box-shadow: 0 0 0 6px rgba(178,106,0,0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

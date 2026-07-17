@@ -1,0 +1,12 @@
+# Python + uv
+.venv/
+__pycache__/
+*.pyc
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Generated database (recreate with scripts/seed_db.py)
+data/
